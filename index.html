@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads Emagrecimento Londrina — Prospecção Suplementos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: #0a1a0f; color: #e7eaf2; line-height: 1.5; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #0d1f14 0%, #131c33 100%); border-bottom: 1px solid #1f3a2e; padding: 24px 20px; position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); }
+  .header-inner { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  h1 .accent { color: #51cf66; }
+  .subtitle { color: #8a93a8; font-size: 13px; margin-bottom: 16px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat { background: #0d1f14; padding: 10px 14px; border-radius: 8px; border: 1px solid #1f3a2e; display: flex; flex-direction: column; min-width: 110px; }
+  .stat-label { font-size: 11px; color: #8a93a8; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .red { color: #ff6b6b; } .orange { color: #ffa94d; } .purple { color: #b47cff; } .green { color: #51cf66; } .blue { color: #74c0fc; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .filter-btn { background: #0d1f14; color: #e7eaf2; border: 1px solid #1f3a2e; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.15s; }
+  .filter-btn:hover { background: #1a3a22; }
+  .filter-btn.active { background: #2f9e44; border-color: #2f9e44; }
+  .search { background: #0d1f14; border: 1px solid #1f3a2e; color: #e7eaf2; padding: 7px 12px; border-radius: 6px; font-size: 13px; flex: 1; min-width: 200px; }
+  .export-btn { background: #1f3a2e; color: #51cf66; border: 1px solid #51cf66; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .export-btn:hover { background: #51cf66; color: #0a1a0f; }
+  .container { max-width: 1280px; margin: 24px auto; padding: 0 20px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .card { background: #0d1f14; border: 1px solid #1f3a2e; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 11px; transition: all 0.2s; position: relative; }
+  .card:hover { border-color: #2f9e44; transform: translateY(-2px); }
+  .card.contacted { opacity: 0.5; }
+  .card.contacted::after { content: "Contatado"; position: absolute; top: 12px; right: 12px; background: #51cf66; color: #0a1a0f; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .cat-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px; background: #1a3a22; color: #8ce99a; align-self: flex-start; }
+  .meta { display: flex; gap: 10px; font-size: 12px; color: #8a93a8; flex-wrap: wrap; }
+  .star { color: #ffd43b; }
+  .pain-box { background: #0f2a18; border-left: 3px solid #51cf66; padding: 10px 12px; border-radius: 4px; font-size: 12px; color: #c3e6cb; line-height: 1.45; }
+  .pain-box strong { color: #8ce99a; display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .actions { display: flex; gap: 8px; margin-top: 4px; }
+  .btn { flex: 1; padding: 10px; border-radius: 6px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s; }
+  .btn-wa { background: #25d366; color: #0a1a0f; text-decoration: none; }
+  .btn-wa:hover { background: #20bd58; }
+  .btn-copy { background: #1f3a2e; color: #e7eaf2; }
+  .btn-copy:hover { background: #2f9e44; }
+  .btn-done { background: transparent; color: #8a93a8; border: 1px solid #1f3a2e; padding: 8px 12px; }
+  .btn-done:hover { color: #51cf66; border-color: #51cf66; }
+  .btn-done.active { background: #1f3a2e; color: #51cf66; border-color: #51cf66; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #51cf66; color: #0a1a0f; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity 0.2s; z-index: 100; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .empty { text-align: center; padding: 60px 20px; color: #6b7693; grid-column: 1/-1; }
+  .footer { text-align: center; padding: 30px 20px; color: #6b7693; font-size: 12px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <h1>Leads Emagrecimento Londrina <span class="accent">— Suplementos</span></h1>
+    <p class="subtitle">72 clínicas de emagrecimento, nutricionistas e médicos de Londrina, somente celular, contato direto com o responsável</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Total</span><span class="stat-value" id="st-total">72</span></div>
+      <div class="stat"><span class="stat-label">Contatados</span><span class="stat-value blue" id="st-done">0</span></div>
+    </div>
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="pending">Não contatados</button>
+      <input class="search" id="search" placeholder="Buscar nome, bairro, especialidade...">
+      <button class="export-btn" id="exportBtn">Baixar CSV</button>
+    </div>
+  </div>
+</header>
+<div class="container">
+  <div class="grid" id="grid"></div>
+  <div class="footer">Coletado via Apify Google Maps Scraper, Maio/2026. Clínicas de emagrecimento, nutricionistas e médicos de Londrina. Somente celular DDD 43.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const LEADS = [
+  {n:"Dr. Diogo de Alencar - Nutrologia",d:"Diogo",rv:135,r:5,b:"Kennedy",cat:"emagrecimento",w:"5543988083288",wf:"+55 43 98808-3288",st:"no_site",url:""},
+  {n:"Nutricionista Graziela Neves - Emagrecimento",d:"",rv:85,r:5,b:"Centro",cat:"nutricionista",w:"5543984532752",wf:"+55 43 98453-2752",st:"no_site",url:""},
+  {n:"Clínica Resolvida Estética, Saúde e Emagrecimento",d:"",rv:62,r:4.9,b:"Centro",cat:"centro de saúde e beleza",w:"5543998661212",wf:"+55 43 99866-1212",st:"no_site",url:""},
+  {n:"Nutricionista Ana Paula Dias",d:"",rv:54,r:5,b:"Palhano 2",cat:"nutricionista",w:"5543991770707",wf:"+55 43 99177-0707",st:"no_site",url:""},
+  {n:"Clínica Dra. Gisele Silveira - Tricologista e Estética Integrativa",d:"Gisele",rv:52,r:5,b:"Centro",cat:"médico",w:"5543999249971",wf:"+55 43 99924-9971",st:"no_site",url:""},
+  {n:"Dra. Amanda Covice - Nutricionista",d:"Amanda",rv:37,r:4.9,b:"Campo Belo",cat:"nutricionista",w:"5543996161102",wf:"+55 43 99616-1102",st:"no_site",url:""},
+  {n:"Nutricionista Miryan Leme",d:"",rv:35,r:5,b:"Centro",cat:"nutricionista",w:"5543999548534",wf:"+55 43 99954-8534",st:"no_site",url:""},
+  {n:"Lívia Conto - Nutricionista",d:"Lívia",rv:33,r:5,b:"Centro",cat:"emagrecimento",w:"5543988349500",wf:"+55 43 98834-9500",st:"no_site",url:""},
+  {n:"Nutricionista Márcia Moura",d:"",rv:29,r:5,b:"Centro",cat:"emagrecimento",w:"5543988046196",wf:"+55 43 98804-6196",st:"no_site",url:""},
+  {n:"Caio Amaral Nutricionista - Diabetes e Doenças Crônicas",d:"Caio",rv:29,r:5,b:"Bela Suiça",cat:"emagrecimento",w:"5543999299769",wf:"+55 43 99929-9769",st:"no_site",url:""},
+  {n:"Cintia Franco - Nutricionista",d:"Cintia",rv:23,r:5,b:"Palhano 2",cat:"emagrecimento",w:"5543999549960",wf:"+55 43 99954-9960",st:"no_site",url:""},
+  {n:"Malu Campanucci Estética Avançada",d:"Malu",rv:22,r:5,b:"Parque do Lago Juliana",cat:"centro de saúde e beleza",w:"5543996579580",wf:"+55 43 99657-9580",st:"no_site",url:""},
+  {n:"Izabelle Bruno - Nutricionista Emagrecimento Feminino",d:"Izabelle",rv:22,r:5,b:"Centro",cat:"emagrecimento",w:"5543998582142",wf:"+55 43 99858-2142",st:"no_site",url:""},
+  {n:"Nutricionista Stefanie Kayamori",d:"",rv:22,r:5,b:"Londrina",cat:"emagrecimento",w:"5543996519644",wf:"+55 43 99651-9644",st:"no_site",url:""},
+  {n:"Nutricionista Diego Silva",d:"",rv:22,r:5,b:"Inglaterra",cat:"emagrecimento",w:"5543991342789",wf:"+55 43 99134-2789",st:"no_site",url:""},
+  {n:"Nutricionista Fabiana Basei",d:"",rv:21,r:5,b:"Jardim Londrilar",cat:"emagrecimento",w:"5543988281515",wf:"+55 43 98828-1515",st:"no_site",url:""},
+  {n:"Nutricionista Mirian Frois",d:"",rv:13,r:5,b:"Centro",cat:"emagrecimento",w:"5543999762592",wf:"+55 43 99976-2592",st:"no_site",url:""},
+  {n:"Nutricionista Carina Nicastro",d:"",rv:12,r:5,b:"Palhano 2",cat:"nutricionista",w:"5543999075364",wf:"+55 43 99907-5364",st:"no_site",url:""},
+  {n:"Danielle Barioni Nutricionista",d:"Danielle",rv:12,r:5,b:"Terras de Santana II",cat:"emagrecimento",w:"5543991873437",wf:"+55 43 99187-3437",st:"no_site",url:""},
+  {n:"Clínica Dra Ana Hirata - Emagrecimento e Estética",d:"Ana",rv:9,r:5,b:"Ipiranga",cat:"serviço de emagrecimento",w:"5543996620826",wf:"+55 43 99662-0826",st:"no_site",url:""},
+  {n:"Tatiana Gois Nutricionista",d:"Tatiana",rv:8,r:5,b:"Centro",cat:"emagrecimento",w:"5543996031100",wf:"+55 43 99603-1100",st:"no_site",url:""},
+  {n:"Leonel Tramontini - Nutricionista Esportivo",d:"Leonel",rv:8,r:5,b:"Kennedy",cat:"emagrecimento",w:"5543996808233",wf:"+55 43 99680-8233",st:"no_site",url:""},
+  {n:"PlenaVitta - Saúde Integrativa",d:"Plena",rv:7,r:4.9,b:"Palhano 1",cat:"emagrecimento",w:"5543999609099",wf:"+55 43 99960-9099",st:"no_site",url:""},
+  {n:"Dr. Gustavo Redfern Pereira - Nutrologia",d:"Gustavo",rv:5,r:5,b:"Palhano 1",cat:"emagrecimento",w:"5543988170721",wf:"+55 43 98817-0721",st:"no_site",url:""},
+  {n:"Danielle Schmidt - Nutricionista",d:"Danielle",rv:4,r:5,b:"Palhano 1",cat:"emagrecimento",w:"5543991412333",wf:"+55 43 99141-2333",st:"no_site",url:""},
+  {n:"Priscila Teixeira Nutricionista",d:"Priscila",rv:3,r:5,b:"Bela Quebec",cat:"emagrecimento",w:"5543984145971",wf:"+55 43 98414-5971",st:"no_site",url:""},
+  {n:"Loriane Costa Godinho - Nutricionista Bariátrica",d:"Loriane",rv:3,r:5,b:"Palhano 2",cat:"emagrecimento",w:"5543988100088",wf:"+55 43 98810-0088",st:"no_site",url:""},
+  {n:"Dra. Bruna Matarazzo - Endocrinologista",d:"Bruna",rv:0,r:5,b:"Ipiranga",cat:"endocrinologista",w:"5543991553510",wf:"+55 43 99155-3510",st:"no_site",url:""},
+  {n:"Nutricionista Flávio dos Anjos",d:"",rv:138,r:5,b:"Palhano 2",cat:"emagrecimento",w:"5543999079252",wf:"+55 43 99907-9252",st:"linktree",url:"https://api.whatsapp.com/send?phone=5543999079252"},
+  {n:"Amanda Monarin - Nutricionista Emagrecimento",d:"",rv:53,r:5,b:"Centro",cat:"serviço de emagrecimento",w:"5543984080950",wf:"+55 43 98408-0950",st:"linktree",url:"https://dietbox.me/"},
+  {n:"Allexya de Carvalho - Nutricionista Funcional",d:"Allexya",rv:32,r:5,b:"Universitário",cat:"nutricionista",w:"5543991752441",wf:"+55 43 99175-2441",st:"linktree",url:"https://allexyacarvalho.wixsite.com/"},
+  {n:"Josiane Ferraro Estética",d:"Josiane",rv:15,r:5,b:"Boa Vista",cat:"salão de beleza",w:"5543999420511",wf:"+55 43 99942-0511",st:"linktree",url:"https://api.whatsapp.com/send/?phone=554399420511"},
+  {n:"Nutricionista Mileny Mantovani",d:"",rv:13,r:5,b:"Londrina",cat:"emagrecimento",w:"5543984860644",wf:"+55 43 98486-0644",st:"linktree",url:"http://linktr.ee/nutrimilenymantovani"},
+  {n:"Fernanda Guilhen - Nutricionista Emagrecimento Feminino",d:"Fernanda",rv:10,r:5,b:"Londrina",cat:"nutricionista",w:"5543991275940",wf:"+55 43 99127-5940",st:"linktree",url:"https://www.facebook.com/NutricionistaFernandaGuilhen"},
+  {n:"Larissa Delani Nutricionista",d:"Larissa",rv:3,r:5,b:"Londrilar",cat:"emagrecimento",w:"5543998470262",wf:"+55 43 99847-0262",st:"linktree",url:"https://dietbox.me/larissadelani"},
+  {n:"Ana Tripoloni - Nutricionista",d:"Ana",rv:297,r:4.9,b:"Bela Suiça",cat:"nutricionista",w:"5543996876065",wf:"+55 43 99687-6065",st:"instagram_only",url:"https://instagram.com/ana.tripoloni"},
+  {n:"Carla Minetto - Nutricionista Especializada",d:"",rv:132,r:5,b:"Jardim Londrilar",cat:"nutricionista",w:"5543984365775",wf:"+55 43 98436-5775",st:"instagram_only",url:"https://www.instagram.com/carlanminetto"},
+  {n:"Dr. Luiz Henrique da Silva - Médico",d:"Luiz",rv:67,r:5,b:"Centro",cat:"emagrecimento",w:"5543996883782",wf:"+55 43 99688-3782",st:"instagram_only",url:"https://www.instagram.com/drluizhenriquedasilva/"},
+  {n:"Rafael Aismoto Nutrição Esportiva",d:"Rafael",rv:34,r:5,b:"Palhano 1",cat:"emagrecimento",w:"5543988623623",wf:"+55 43 98862-3623",st:"instagram_only",url:"https://www.instagram.com/rafa_aismoto/"},
+  {n:"Vinícius Pascutti - Nutricionista Esportivo",d:"Vinícius",rv:20,r:5,b:"Palhano 1",cat:"nutricionista",w:"5543991202820",wf:"+55 43 99120-2820",st:"instagram_only",url:"https://www.instagram.com/nutriviniciuspascutti/"},
+  {n:"Instituto VERAS - Nutrologia e Saúde",d:"",rv:19,r:5,b:"Centro",cat:"nutrólogo",w:"5543991373137",wf:"+55 43 99137-3137",st:"instagram_only",url:"https://www.instagram.com/seumediconutrologo"},
+  {n:"Dr. Ricardo de Almeida Rego - Nutrologia",d:"Ricardo",rv:6,r:5,b:"Iguacu",cat:"emagrecimento",w:"5543991005303",wf:"+55 43 99100-5303",st:"instagram_only",url:"https://www.instagram.com/dr.ricardodealmeida"},
+  {n:"Clínica de Estética Simone Ozawa",d:"",rv:5,r:5,b:"Palhano 2",cat:"centro de saúde e beleza",w:"5543988792442",wf:"+55 43 98879-2442",st:"instagram_only",url:"https://www.instagram.com/simoneozawa"},
+  {n:"Ana Carolina Galvão - Nutricionista em Londrina",d:"Ana",rv:355,r:5,b:"Centro",cat:"nutricionista",w:"5543988171041",wf:"+55 43 98817-1041",st:"site_proprio",url:"http://www.dicasdesaudecomgalvao.com.br/"},
+  {n:"Daretta Bem-Estar - Estética e Emagrecimento",d:"Daretta",rv:299,r:4.9,b:"Jardim Palmares",cat:"serviço de emagrecimento",w:"5543998227231",wf:"+55 43 99822-7231",st:"site_proprio",url:"https://darettabemestar.com.br/"},
+  {n:"Dra. Maisa Monseff - Endocrinologista",d:"Maisa",rv:254,r:5,b:"Parque do Lago Juliana",cat:"endocrinologista",w:"5543996970052",wf:"+55 43 99697-0052",st:"site_proprio",url:"https://www.dramaisa.com.br/"},
+  {n:"Dr Guilherme Marquezine - Endocrinologista",d:"Guilherme",rv:223,r:4.9,b:"Palhano 2",cat:"endocrinologista",w:"5543920013355",wf:"+55 43 92001-3355",st:"site_proprio",url:"https://drmarquezine.com/"},
+  {n:"Dra Lívia Miranda - Endocrinologia",d:"Lívia",rv:92,r:5,b:"Palhano 2",cat:"endocrinologista",w:"5543998225235",wf:"+55 43 99822-5235",st:"site_proprio",url:"https://www.endocrinoliviamiranda.com/"},
+  {n:"Clínica Dr. Diego Silva - Emagrecimento",d:"Diego",rv:90,r:5,b:"Bela Suiça",cat:"médico",w:"5543988432662",wf:"+55 43 98843-2662",st:"site_proprio",url:"https://www.drdiegosilva.com.br/"},
+  {n:"Dr Guilherme Garrido Pelloso",d:"Guilherme",rv:86,r:5,b:"Lago Parque",cat:"emagrecimento",w:"5543999770079",wf:"+55 43 99977-0079",st:"site_proprio",url:"http://www.drguilhermegarrido.com/"},
+  {n:"Nutricionista Willian Moitinho - Esportivo",d:"",rv:82,r:5,b:"Bela Suiça",cat:"emagrecimento",w:"5543999803943",wf:"+55 43 99980-3943",st:"site_proprio",url:"https://www.willianmoitinho.com.br/"},
+  {n:"Ronan Gutoch Nutricionista de Alta Performance",d:"Ronan",rv:63,r:5,b:"Palhano 1",cat:"nutricionista",w:"5543991469231",wf:"+55 43 99146-9231",st:"site_proprio",url:"http://www.ronannutri.com.br/"},
+  {n:"Dr. Diego Chaves - Nutrologia e Saúde da Mulher",d:"Diego",rv:47,r:5,b:"Palhano 2",cat:"emagrecimento",w:"5543991070012",wf:"+55 43 99107-0012",st:"site_proprio",url:"https://www.dchaves.com.br/"},
+  {n:"Dr Edson Feitosa - Nutrição Cetogênica",d:"Edson",rv:44,r:5,b:"Centro",cat:"emagrecimento",w:"5543991688070",wf:"+55 43 99168-8070",st:"site_proprio",url:"https://www.cetogenese.com.br/"},
+  {n:"Nutricionista Mirian Cavalin",d:"",rv:40,r:5,b:"Palhano 2",cat:"nutricionista",w:"5543991342040",wf:"+55 43 99134-2040",st:"site_proprio",url:"https://nutricionistamiriancavalin.com.br/"},
+  {n:"Dr. Guilherme Antonangelo - Medicina Integrativa",d:"Guilherme",rv:38,r:5,b:"Palhano 2",cat:"endocrinologista",w:"5543996237699",wf:"+55 43 99623-7699",st:"site_proprio",url:"https://www.institutoantonangelo.com.br/"},
+  {n:"Clínica Pelli - Dermatologia e Estética",d:"",rv:37,r:4.9,b:"Palhano 1",cat:"clínica de dermatologia",w:"5543988283030",wf:"+55 43 98828-3030",st:"site_proprio",url:"https://pelli.com.br/"},
+  {n:"Dr. Rodolfo Hascimoto - Médico Funcional e Nutrólogo",d:"Rodolfo",rv:35,r:5,b:"Palhano 1",cat:"serviço de emagrecimento",w:"5543988015082",wf:"+55 43 98801-5082",st:"site_proprio",url:"https://drrodolfohascimoto.com.br/"},
+  {n:"Dr. Victor Hugo Ferreira - Endocrinologista",d:"Victor",rv:33,r:4.9,b:"Palhano 1",cat:"endocrinologista",w:"5543999065050",wf:"+55 43 99906-5050",st:"site_proprio",url:"https://drvictorendocrino.com.br/"},
+  {n:"Nutricionista Camila Mocelin",d:"",rv:31,r:5,b:"Centro",cat:"nutricionista",w:"5543999351628",wf:"+55 43 99935-1628",st:"site_proprio",url:"https://nutricionistacamilamocelin.com/"},
+  {n:"Dra Álida Herédia - Emagrecimento Estratégico",d:"Álida",rv:30,r:4.9,b:"Jardim Sao Jorge",cat:"consultório médico",w:"5543991952088",wf:"+55 43 99195-2088",st:"site_proprio",url:"https://www.draalida.com.br/"},
+  {n:"Drª Julia Morales - Endocrinologista",d:"Dr",rv:29,r:4.8,b:"Bela Suiça",cat:"endocrinologista",w:"5543991435466",wf:"+55 43 99143-5466",st:"site_proprio",url:"http://www.drajuliamorales.com.br/"},
+  {n:"Nutricionista em Londrina - Emanuelle Ponce",d:"",rv:28,r:5,b:"Centro",cat:"nutricionista",w:"5543999724205",wf:"+55 43 99972-4205",st:"site_proprio",url:"http://www.emanuelleponce.com/"},
+  {n:"Gleicy Ribeiro - Criomodelagem e Estética",d:"Gleicy",rv:28,r:5,b:"Centro",cat:"serviço de depilação a laser",w:"5543988669938",wf:"+55 43 98866-9938",st:"site_proprio",url:"https://www.esteticagleicyribeiro.com.br/"},
+  {n:"Nutricionista Francielle Franco Schmitd",d:"",rv:26,r:5,b:"Centro",cat:"nutricionista",w:"5543999502846",wf:"+55 43 99950-2846",st:"site_proprio",url:"https://nutrimaternoinfantil.com/"},
+  {n:"Naturistica - Medicina Integrativa",d:"Naturistica",rv:25,r:5,b:"Centro",cat:"emagrecimento",w:"5543991575911",wf:"+55 43 99157-5911",st:"site_proprio",url:"http://naturistica.com.br/"},
+  {n:"Dr. Rodrigo Okuno - Medicina Funcional",d:"Rodrigo",rv:24,r:5,b:"Bela Suiça",cat:"emagrecimento",w:"5543991444888",wf:"+55 43 99144-4888",st:"site_proprio",url:"https://www.drrodrigookuno.com.br/"},
+  {n:"Renata Gomes Alvares - Nutricionista Comportamental",d:"Renata",rv:20,r:5,b:"Londrina",cat:"emagrecimento",w:"5543988829494",wf:"+55 43 98882-9494",st:"site_proprio",url:"https://nutrirealvares.numax.com.br/"},
+  {n:"Dra. Flávia Ermel - Emagrecimento e Lipedema",d:"Flávia",rv:14,r:5,b:"Palhano 2",cat:"serviço de emagrecimento",w:"5543988615091",wf:"+55 43 98861-5091",st:"site_proprio",url:"https://draflaviaermel.com.br/"},
+  {n:"Gracielle Kszan Nutricionista",d:"Gracielle",rv:12,r:5,b:"Londrina",cat:"emagrecimento",w:"5543999638702",wf:"+55 43 99963-8702",st:"site_proprio",url:"https://www.grakszannutri.com.br/"},
+  {n:"Sandy Chambó - Nutricionista Clínica e Funcional",d:"Sandy",rv:11,r:5,b:"Petrópolis",cat:"nutricionista",w:"5543991936314",wf:"+55 43 99193-6314",st:"site_proprio",url:"https://sandychambo.linkzo.site/"},
+  {n:"Dr. Sammyr Abrão - Nutrólogo",d:"Sammyr",rv:1,r:5,b:"Centro",cat:"emagrecimento",w:"5543991108561",wf:"+55 43 99110-8561",st:"site_proprio",url:"https://www.drsammyrabrao.com.br/"}
+];
+
+function genMsg(L) {
+  return "Oi! Trabalhamos com a venda de Tirzepatida (Mounjaro), Retatrutida e outros peptídeos de alta performance!\n- Preços especiais de atacado e varejo\n- Promoções exclusivas para quem é de Londrina\n- Entrega rápida e segura\n- Produtos de extrema qualidade\nSomos de Londrina e atendemos com agilidade e confiança! \uD83D\uDE80\nPosso te enviar nossa tabela de preços? É só falar!";
+}
+
+function catLabel(cat) {
+  const c = (cat||"").toLowerCase();
+  if (c.includes("nutri")) return "🥗 Nutricionista";
+  if (c.includes("endocrino")) return "🩺 Endocrinologista";
+  if (c.includes("nutrolo") || c.includes("nutrologia")) return "💊 Nutrólogo";
+  if (c.includes("emagrecimento")) return "⚡ Clínica Emagrecimento";
+  if (c.includes("estética") || c.includes("estetica")) return "✨ Estética c/ Emagrecimento";
+  if (c.includes("médico") || c.includes("medico") || c.includes("clínica")) return "🏥 Clínica Médica";
+  return "🏥 Saúde";
+}
+
+function oportunidadeText(L) {
+  const cat = (L.cat||"").toLowerCase();
+  if (cat.includes("nutri")) return "Nutricionista com pacientes já em processo de emagrecimento. Oportunidade perfeita para indicação de suplementos como renda extra.";
+  if (cat.includes("endocrino")) return "Endocrinologista que atende pacientes com sobrepeso e distúrbios metabólicos. Paciente receptiva a suplementos de qualidade.";
+  if (cat.includes("nutrolo")) return "Nutrólogo especializado em metabolismo e emagrecimento. Clientela altamente motivada a investir em saúde.";
+  return "Clínica com foco em emagrecimento. Pacientes já motivadas e investindo em resultados, perfil ideal para suplementos.";
+}
+
+const contacted = new Set();
+let activeFilter = "all", searchQ = "";
+
+function render() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const q = searchQ.toLowerCase();
+  const filtered = LEADS.filter(L => {
+    if (activeFilter === "pending" && contacted.has(L.w)) return false;
+    if (q && !(L.n.toLowerCase().includes(q) || L.b.toLowerCase().includes(q) || (L.cat||"").toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (!filtered.length) { grid.innerHTML = '<div class="empty">Nenhum lead encontrado.</div>'; updateStats(); return; }
+  filtered.forEach(L => {
+    const msg = genMsg(L);
+    const isDone = contacted.has(L.w);
+    const c = document.createElement("div");
+    c.className = "card" + (isDone ? " contacted" : "");
+    c.innerHTML = `
+      <div class="card-name">${L.n}</div>
+      <span class="cat-badge">${catLabel(L.cat)}</span>
+      <div class="meta">
+        <span><span class="star">★</span> ${L.r} ${L.rv>0?`(${L.rv} aval.)`:`(sem aval.)`}</span>
+        <span>📍 ${L.b}</span>
+      </div>
+      <div class="pain-box"><strong>Oportunidade</strong>${oportunidadeText(L)}</div>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/${L.w}?text=${encodeURIComponent(msg)}" target="_blank" data-w="${L.w}">💬 ${L.wf}</a>
+        <button class="btn btn-copy" data-msg="${msg.replace(/"/g,'&quot;')}">📋 Copiar</button>
+      </div>
+      <button class="btn btn-done ${isDone?'active':''}" data-w="${L.w}">${isDone?'✓ Contatado':'Marcar como contatado'}</button>
+    `;
+    grid.appendChild(c);
+  });
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById("st-total").textContent = LEADS.length;
+  document.getElementById("st-done").textContent = contacted.size;
+}
+
+function showToast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+document.addEventListener("click", e => {
+  const wa = e.target.closest(".btn-wa");
+  if (wa) { contacted.add(wa.dataset.w); setTimeout(()=>render(), 200); return; }
+  const cp = e.target.closest(".btn-copy");
+  if (cp) { navigator.clipboard.writeText(cp.dataset.msg).then(()=>showToast("Mensagem copiada!")); return; }
+  const dn = e.target.closest(".btn-done");
+  if (dn) { const w=dn.dataset.w; contacted.has(w)?contacted.delete(w):contacted.add(w); render(); return; }
+  const fb = e.target.closest(".filter-btn");
+  if (fb) {
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+    fb.classList.add("active"); activeFilter=fb.dataset.filter; render(); return;
+  }
+  if (e.target.id==="exportBtn") {
+    const headers=["clinica","nome","especialidade","bairro","whatsapp","nota","avaliacoes","status_site","url","mensagem"];
+    const rows=LEADS.map(L=>[L.n,L.d,L.cat,L.b,L.wf,L.r,L.rv,L.st,L.url,genMsg(L)]);
+    const csv=[headers,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+    a.download="leads_emagrecimento_londrina.csv"; a.click();
+    showToast("CSV baixado!");
+  }
+});
+
+document.getElementById("search").addEventListener("input", e=>{ searchQ=e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
